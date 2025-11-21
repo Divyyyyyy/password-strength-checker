@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Security Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Cyber Security Mini Project</p>
+        <h1>Password Security Lab</h1>
+        <p class="lede">
+          Explore how attackers break weak passwords, experiment with crack-time
+          estimates, and learn how to craft resilient passphrases.
+        </p>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <span class="metric-label">Attack Vectors Covered</span>
+          <span id="attackCount" class="metric-value">0</span>
+        </div>
+        <div>
+          <span class="metric-label">Best Practice Checks</span>
+          <span class="metric-value">8</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel analyzer">
+        <div class="panel-header">
+          <h2>Password Strength Analyzer</h2>
+          <p>Run offline & online crack-time predictions instantly.</p>
+        </div>
+        <label class="input-label" for="passwordInput">Test a password</label>
+        <div class="input-row">
+          <input
+            type="password"
+            id="passwordInput"
+            placeholder="Type a password or passphrase..."
+            autocomplete="off"
+          />
+          <button id="toggleVisibility" aria-label="Toggle visibility">
+            👁️
+          </button>
+        </div>
+        <div class="gauge-wrapper">
+          <div class="gauge">
+            <div class="gauge-fill" id="strengthGauge"></div>
+          </div>
+          <span id="strengthLabel" class="strength-label">Waiting...</span>
+        </div>
+        <div class="grid stats-grid">
+          <article>
+            <p class="stat-label">Entropy (bits)</p>
+            <p id="entropyStat" class="stat-value">–</p>
+          </article>
+          <article>
+            <p class="stat-label">Offline GPU crack</p>
+            <p id="offlineStat" class="stat-value">–</p>
+          </article>
+          <article>
+            <p class="stat-label">Online throttled crack</p>
+            <p id="onlineStat" class="stat-value">–</p>
+          </article>
+        </div>
+        <div class="list-block">
+          <h3>Warnings</h3>
+          <ul id="warningList" class="chip-list"></ul>
+        </div>
+        <div class="list-block">
+          <h3>Recommendations</h3>
+          <ul id="recommendationList"></ul>
+        </div>
+      </section>
+
+      <section class="panel insights">
+        <div class="panel-header">
+          <h2>Attack Surface Insights</h2>
+          <p>Understand which attack types would succeed faster.</p>
+        </div>
+        <div id="attackRiskList" class="risk-list"></div>
+        <div class="panel-header">
+          <h3>Best Practice Checklist</h3>
+          <p>Track how many resilience checks your password passes.</p>
+        </div>
+        <ul id="bestPracticeList" class="checklist"></ul>
+      </section>
+
+      <section class="panel attack-catalog">
+        <div class="panel-header">
+          <h2>Attack Simulations</h2>
+          <p>Learn six primary password compromise techniques.</p>
+        </div>
+        <div id="attackCards" class="attack-grid"></div>
+        <div class="sim-output">
+          <h3>Simulation Console</h3>
+          <p id="simulationOutput">Select an attack to simulate.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built for cybersecurity awareness workshops. No passwords are sent over
+        the network—everything stays in your browser.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
